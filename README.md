@@ -29,3 +29,12 @@ npm run dev
 | `npm run lint`                    | ESLint               |
 | `npm run format` / `format:check` | Prettier 적용 / 검사 |
 | `npm test`                        | Vitest               |
+
+## 폴더 (도메인 중심)
+
+- `src/app` 앱 시작 설정, 라우터, 공통 레이아웃
+- `src/features/{도메인}` `home`, `auth`, `user`, `place`, `region`, `tripplan`, `route`, `favorite`
+  - 안에 `api.ts`(API 함수), `store.ts`(Zustand), `types.ts`(응답 타입), `components/`, `pages/`(화면 ID `S-…` 단위)를 필요한 것만 둔다
+- `src/shared` 여러 도메인이 쓰는 것: `api/client.ts`(axios), `auth/`(Access Token), `types/`, `components/`, `lib/`
+- `shared`는 `features`를 가져오지 않는다. 연결이 필요하면 `app`에서 한다
+- 테스트는 대상 파일 옆 `*.test.ts`
